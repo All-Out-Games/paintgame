@@ -464,7 +464,7 @@ get_hide_seek_game :: proc() -> Hide_Seek_Game {
 // Falls back to the position the engine spawned the player at, so an
 // unassigned lobby_spawn degrades instead of dumping everyone at the origin.
 lobby_position_for :: proc(game: Hide_Seek_Game, player: Player) -> v2 {
-    if #alive(game.lobby_spawn) { return game.lobby_spawn.world_position; }
+    if #alive(game.lobby_spawn) { return game.lobby_spawn.world_position.xy; }
     return player.lobby_start_position;
 }
 
@@ -479,7 +479,7 @@ teleport_player_to_map :: proc(game: Hide_Seek_Game, player: Player) {
         city_spawn_index := rng_range_int(ref game.role_rng, 0, game.city_map_spawns.count - 1);
         city_spawn := game.city_map_spawns[city_spawn_index];
         if !#alive(city_spawn) { return; }
-        player.entity.set_world_position(city_spawn.world_position);
+        player.entity.set_world_position(city_spawn.world_position.xy);
         player.entity.mark_teleported();
         return;
     }
@@ -487,7 +487,7 @@ teleport_player_to_map :: proc(game: Hide_Seek_Game, player: Player) {
     if index < 0 || index >= game.map_spawns.count { return; }
     spawn := game.map_spawns[index];
     if !#alive(spawn) { return; }
-    player.entity.set_world_position(spawn.world_position);
+    player.entity.set_world_position(spawn.world_position.xy);
     player.entity.mark_teleported();
 }
 
@@ -1209,7 +1209,7 @@ Poop_Explosion :: class : Component {
 }
 
 spawn_hider_death :: proc(victim: Player) {
-    pos := victim.entity.world_position;
+    pos := victim.entity.world_position.xy;
 
     // Rainbow poop burst at the point of the catch.
     poop_e := Scene.create_entity();
@@ -1427,7 +1427,7 @@ measure_paint_coverage :: proc(player: Player) {
     if player.animator == null || player.skin_canvas == null { return; }
 
     rect_min, rect_max := paint_canvas_rect(player);
-    origin := player.entity.world_position;
+    origin := player.entity.world_position.xy;
     hits := 0;
     total := 0;
     for ix: 0..8 {

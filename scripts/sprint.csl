@@ -58,7 +58,7 @@ draw_sprint_stamina :: proc(player: Player) {
     // body and moved down when the sprite rig replaced the mesh rig, so anything
     // drawn above collides with it - and would again on the next rig change.
     // Below the body there is nothing to collide with at any fat stage.
-    center := player.entity.world_position + v2.{0, SPRINT_BAR_Y_OFFSET};
+    center := player.entity.world_position.xy + v2.{0, SPRINT_BAR_Y_OFFSET};
     outer := Rect.{min = center - v2.{0.68, 0.075}, max = center + v2.{0.68, 0.075}};
     UI.quad(outer, core_globals.white_sprite, v4.{0.015, 0.02, 0.03, 0.94});
     inner := outer.inset(0.025);

@@ -146,7 +146,7 @@ draw_own_whistle_puff :: proc(player: Player) {
     pop := clamp(age / 0.14, 0, 1);
     size := WHISTLE_PUFF_SIZE * lerp(0.55, 1.0, Ease.out_back(pop));
 
-    world := player.entity.world_position + player.entity.calculate_interpolation_offset();
+    world := player.entity.world_position.xy + player.entity.calculate_interpolation_offset().xy;
     world.y += 1.05 + rise * 1.15;
     position := world_to_screen(world);
     rect := Rect.{min = position - v2.{size * 0.5, size * 0.5}, max = position + v2.{size * 0.5, size * 0.5}};
@@ -167,13 +167,13 @@ draw_whistle_indicators :: proc(player: Player) {
     defer UI.pop_layer();
 
     center := UI.get_safe_screen_rect().center();
-    seeker_pos := player.entity.world_position + player.entity.calculate_interpolation_offset();
+    seeker_pos := player.entity.world_position.xy + player.entity.calculate_interpolation_offset().xy;
     for source: component_iterator(Player) {
         if source.hide_seek_role != .HIDER { continue; }
         age := get_time() - source.last_whistle_time;
         if age < 0 || age >= WHISTLE_INDICATOR_SECONDS { continue; }
 
-        source_pos := source.entity.world_position + source.entity.calculate_interpolation_offset();
+        source_pos := source.entity.world_position.xy + source.entity.calculate_interpolation_offset().xy;
         direction := source_pos - seeker_pos;
         distance_sq := length_squared(direction);
         if distance_sq <= 0.0001 { continue; }
