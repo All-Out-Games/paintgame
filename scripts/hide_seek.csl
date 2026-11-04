@@ -101,7 +101,7 @@ map_display_name :: proc(map: Map_Kind) -> string {
 // The vote card title as two fixed lines so every card is the same height and
 // nothing wraps unpredictably or clips. The names all share "Backrooms"; the
 // second line is the variant, or a space to hold the line when there is none.
-map_name_lines :: proc(map: Map_Kind) -> string, string {
+map_name_lines :: proc(map: Map_Kind) -> (string, string) {
     switch map {
         case .BACKROOMS:       return "Backrooms", " ";
         case .BACKROOMS_DARK:  return "Maze", " ";

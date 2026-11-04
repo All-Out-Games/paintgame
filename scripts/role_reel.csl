@@ -105,7 +105,7 @@ reel_progress :: proc(player: Player, kind: Reel_Kind) -> float {
 
 // Strip index currently centered in the window. Everything the reel draws hangs
 // off this one number.
-reel_scroll :: proc(player: Player, kind: Reel_Kind) -> float, s64 {
+reel_scroll :: proc(player: Player, kind: Reel_Kind) -> (float, s64) {
     progress := reel_progress(player, kind);
     n_items := ROLE_REEL_ITEM_COUNT.(float);
     scroll_final := (ROLE_REEL_REVOLUTIONS.(float) * n_items + reel_target(player, kind).(float) + 0.5) * ROLE_REEL_SLOT_H;
@@ -229,7 +229,7 @@ draw_role_reel :: proc(player: Player, screen: Rect) -> bool {
 
 // Both columns fade together off the last one to land, so a column that has
 // already stopped keeps showing its result while the other is still spinning.
-reel_alphas :: proc(player: Player, kind: Reel_Kind) -> float, float {
+reel_alphas :: proc(player: Player, kind: Reel_Kind) -> (float, float) {
     sequence_age := reel_settle_age(player, .MODE);
     sequence_alpha := 1.0 - clamp((sequence_age - ROLE_REEL_HOLD) / ROLE_REEL_FADE, 0, 1);
     // The losing faces of a column drop away as soon as that column lands.
