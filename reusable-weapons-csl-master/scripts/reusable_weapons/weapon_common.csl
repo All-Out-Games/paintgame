@@ -56,7 +56,7 @@ weapon_equip :: proc(player: Player, wt: Weapon_Type) {
         cannon.owner_id = player.entity.id;
         cannon.cannon_animator = spine;
         cannon.state_machine = sm;
-        cannon.last_pos = player.entity.world_position;
+        cannon.last_pos = player.entity.world_position.xy;
         cannon.initialized = true;
         player.boomwheel_cannon = cannon;
 
@@ -119,7 +119,7 @@ weapon_play_fire_sound :: proc(player: Player, wt: Weapon_Type) {
     }
 
     desc := SFX.default_sfx_desc();
-    desc.set_position(player.entity.world_position);
+    desc.set_position(player.entity.world_position.xy);
     desc.volume = 0.7;
     desc.volume_perturb = 0.1;
     desc.speed_perturb = 0.1;

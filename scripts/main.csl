@@ -139,7 +139,7 @@ Player :: class : Player_Base {
     last_whistle_time: float;
     whistle_button_ready_time: float;
     sprint_stamina: float;
-    sprint_requested: bool;
+    game_sprint_requested: bool;
     sprint_active: bool;
     sprint_exhausted: bool;
     sprint_regen_ready_time: float;
