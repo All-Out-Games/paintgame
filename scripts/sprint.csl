@@ -30,7 +30,7 @@ Sprint_Ability :: class : Ability_Base {
     on_update :: method(params: ref Ability_Update_Params) {
         p := player.(Player);
         holding := Ability_Utilities.update_holding_ability(p, ref params, keybind_sprint);
-        p.sprint_requested = holding.active;
+        p.game_sprint_requested = holding.active;
     }
 
     on_draw_button :: method(rect: Rect) {
@@ -58,7 +58,7 @@ draw_sprint_stamina :: proc(player: Player) {
     // body and moved down when the sprite rig replaced the mesh rig, so anything
     // drawn above collides with it - and would again on the next rig change.
     // Below the body there is nothing to collide with at any fat stage.
-    center := player.entity.world_position + v2.{0, SPRINT_BAR_Y_OFFSET};
+    center := player.entity.world_position.xy + v2.{0, SPRINT_BAR_Y_OFFSET};
     outer := Rect.{min = center - v2.{0.68, 0.075}, max = center + v2.{0.68, 0.075}};
     UI.quad(outer, core_globals.white_sprite, v4.{0.015, 0.02, 0.03, 0.94});
     inner := outer.inset(0.025);
@@ -90,9 +90,9 @@ draw_sprint_stamina :: proc(player: Player) {
 update_player_sprint :: proc(player: Player, dt: float) {
     moving := length_squared(player.input_this_frame) > 0.0001;
     blocked := player.paint_mode || player.found_movement_frozen || hide_seek_voting_focus_active();
-    if blocked { player.sprint_requested = false; }
+    if blocked { player.game_sprint_requested = false; }
 
-    player.sprint_active = player.sprint_requested && moving && !player.sprint_exhausted && player.sprint_stamina > 0;
+    player.sprint_active = player.game_sprint_requested && moving && !player.sprint_exhausted && player.sprint_stamina > 0;
     if player.sprint_active {
         player.sprint_stamina = max(0.0, player.sprint_stamina - SPRINT_STAMINA_DRAIN_PER_SECOND * dt);
         player.sprint_regen_ready_time = get_time() + SPRINT_REGEN_DELAY;

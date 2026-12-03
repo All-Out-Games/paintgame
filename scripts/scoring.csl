@@ -133,11 +133,11 @@ score_line_of_sight_clear :: proc(from: v2, to: v2) -> bool {
 
 // A hider is "seen" when a live seeker is in range with an unobstructed view.
 score_hider_is_seen :: proc(hider: Player) -> bool {
-    hider_pos := hider.entity.world_position;
+    hider_pos := hider.entity.world_position.xy;
     for seeker: component_iterator(Player) {
         if seeker.hide_seek_role != .SEEKER { continue; }
         if !#alive(seeker.entity) { continue; }
-        seeker_pos := seeker.entity.world_position;
+        seeker_pos := seeker.entity.world_position.xy;
         if length_squared(seeker_pos - hider_pos) > SCORE_VISIBLE_RANGE * SCORE_VISIBLE_RANGE { continue; }
         if score_line_of_sight_clear(seeker_pos, hider_pos) { return true; }
     }
@@ -321,7 +321,7 @@ draw_score_popups :: proc(player: Player) {
         alpha := 1.0 - clamp((t - 0.6) / 0.4, 0, 1);
         pop := Ease.out_back(clamp(age / 0.18, 0, 1));
 
-        world := player.entity.world_position + player.entity.calculate_interpolation_offset();
+        world := player.entity.world_position.xy + player.entity.calculate_interpolation_offset().xy;
         world.y += 1.9 + rise * 0.9;
         position := world_to_screen(world);
         // Stagger overlapping popups so a burst of awards stays readable.

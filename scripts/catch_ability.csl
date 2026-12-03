@@ -34,7 +34,7 @@ full_update_targeted_point_ability :: proc(player: Player, ability: Ability_Base
     targeted := Ability_Utilities.update_targeted_ability(player, ability, ref params);
     if !targeted.targeting { return result; }
 
-    origin := player.entity.world_position;
+    origin := player.entity.world_position.xy;
     activate := false;
 
     if player.device_kind == .PC {
@@ -99,7 +99,7 @@ Catch_Ability :: class : Ability_Base {
             // Drive the AIM bone at the reticle so the body reads as aiming.
             p.set_mouse_ik_enabled(true);
             p.set_aim_target(targeted.point);
-            offset := targeted.point - p.entity.world_position;
+            offset := targeted.point - p.entity.world_position.xy;
             if length_squared(offset) > 0.0001 { p.last_aim_direction = normalize(offset); }
             draw_catch_indicator(targeted.point);
         } else {

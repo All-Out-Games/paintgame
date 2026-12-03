@@ -17,7 +17,7 @@ level_xp_required :: proc(level: s64) -> s64 {
 
 // Level, XP banked into it, and XP needed to finish it. At the cap the last two
 // report a full bar rather than a division by zero.
-level_from_xp :: proc(total_xp: s64) -> s64, s64, s64 {
+level_from_xp :: proc(total_xp: s64) -> (s64, s64, s64) {
     level: s64 = 1;
     remaining := total_xp;
     if remaining < 0 { remaining = 0; }
@@ -199,7 +199,7 @@ draw_lobby_level_badge :: proc(player: Player) {
     UI.push_layer(LOBBY_BADGE_LAYER);
     defer UI.pop_layer();
 
-    center := player.entity.world_position + v2.{LOBBY_BADGE_X_OFFSET, LOBBY_BADGE_NAME_HEIGHT};
+    center := player.entity.world_position.xy + v2.{LOBBY_BADGE_X_OFFSET, LOBBY_BADGE_NAME_HEIGHT};
     half := LOBBY_BADGE_WORLD_SIZE * 0.5;
     badge := Rect.{min = center - v2.{half, half}, max = center + v2.{half, half}};
 

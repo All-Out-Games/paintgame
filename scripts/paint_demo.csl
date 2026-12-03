@@ -303,7 +303,7 @@ BRUSH_PROBE_RINGS :: 3;
 BRUSH_PROBE_DIRS  :: 8;
 BRUSH_MIN_SCALE   :: 0.05;
 
-try_get_brush_canvas_px :: proc(player: Player, skin: Dynamic_Canvas, mouse: v2) -> v2, bool, float {
+try_get_brush_canvas_px :: proc(player: Player, skin: Dynamic_Canvas, mouse: v2) -> (v2, bool, float) {
     uv, hit := player.animator.try_get_paint_canvas_uv(mouse, skin);
     if hit {
         return v2.{uv.x * skin.width.(float), uv.y * skin.height.(float)}, true, 1.0;
@@ -345,7 +345,7 @@ paint_canvas_rect_bounds :: proc(player: Player) -> v4 {
     return v4.{SPRITE_PAINT_RECT_MIN_X, SPRITE_PAINT_RECT_MIN_Y, SPRITE_PAINT_RECT_MAX_X, SPRITE_PAINT_RECT_MAX_Y};
 }
 
-paint_canvas_rect :: proc(player: Player) -> v2, v2 {
+paint_canvas_rect :: proc(player: Player) -> (v2, v2) {
     bounds := paint_canvas_rect_bounds(player);
     return v2.{bounds.x, bounds.y}, v2.{bounds.z, bounds.w};
 }
@@ -821,7 +821,7 @@ HUE_CELLS      :: 24;     // hue bar resolution
 
 // Shared so the picker, its external tool row, and the input guard all derive
 // from one set of numbers.
-picker_panel_size :: proc() -> float, float {
+picker_panel_size :: proc() -> (float, float) {
     width := PICKER_PAD * 2 + PICKER_SV_SIZE + PICKER_GAP + PICKER_HUE_W;
     height := PICKER_PAD * 2 + PICKER_SV_SIZE + PICKER_GAP + PICKER_BRUSH_LABEL_H + PICKER_BRUSH_H + PICKER_GAP + PICKER_LABEL_H;
     return width, height;
@@ -1028,7 +1028,7 @@ hsv_to_rgb :: proc(h: float, s: float, v: float, a: float = 1.0) -> v4 {
     return v4.{v, p, q, a};
 }
 
-rgb_to_hsv :: proc(c: v4) -> float, float, float {
+rgb_to_hsv :: proc(c: v4) -> (float, float, float) {
     r := c.x; g := c.y; b := c.z;
     mx := max(r, max(g, b));
     mn := min(r, min(g, b));
